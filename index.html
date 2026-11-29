@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#121412">
+<script>
+/* Until the reader first touches the page, nothing may pull it away from the top: a script that gives focus to a control (the ticker's buttons are the first on the page) or scrolls one into view does so without moving the page. */
+(function(){/* A link that carries a section name (the viewer adds one to the address after any contents link is used) still opens at the top. */try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}var held=true,F=HTMLElement.prototype.focus,S=Element.prototype.scrollIntoView;
+HTMLElement.prototype.focus=function(o){return held?F.call(this,Object.assign({},o,{preventScroll:true})):F.apply(this,arguments)};
+Element.prototype.scrollIntoView=function(){if(!held)return S.apply(this,arguments)};
+var rel=function(){held=false};['wheel','touchstart','pointerdown','keydown'].forEach(function(k){addEventListener(k,rel,{capture:true,passive:true,once:true})});setTimeout(rel,8000)})();
+</script>
+<title>Why OpenAI — Daniel Roversi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a personal letter from a producer, editorial and calm, that turns into a working machine.
+   IDEA: a printed studio monograph whose middle spread is a live wire service.
+   PICTURE: the open book with two fingers (hero), then a running ticker of world signals becoming story beats.
+   COLOUR and TYPE: Daniel's own site: white paper, ink #282c29, sage #687266; the engine spread at night. Instrument Serif + DM Sans.
+   LAYOUT: masthead, hero split, sticky contents, chapters, one full-bleed dark engine band, prototypes, road ahead, close. */
+:root{color-scheme:dark only;
+  --bg:#121412;--ink:#e9ebe6;--soft:#b9bcb3;
+  --muted:#979b91;--accent:#a9b6a3;--rule:#2c302b;
+  --paper:#1a1d19;--night:#0b0d0b;--nink:#e9ebe6;--nsoft:#a5a99f;--nrule:#2f342e;--glow:#b8c7b0;
+  --serif:'Instrument Serif',Georgia,serif}
+:root,:root[data-theme]{color-scheme:dark only}
+html{background:#121412;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+img{display:block;width:100%;height:auto}figure{margin:0}h1,h2,h3,p{margin:0}
+.shell{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
+.masthead{display:flex;align-items:center;gap:40px;flex-wrap:wrap;padding:28px 0}
+.name{font:44px/1 var(--serif);letter-spacing:-1.5px;text-decoration:none;white-space:nowrap}.name span{color:var(--accent)}
+.descriptor{font-size:13px;line-height:1.5;color:var(--muted);max-width:30ch}
+.masthead nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin-left:auto;font-size:14px}
+.masthead nav a{text-decoration:none;padding:10px 0}.masthead nav a:last-child{border-bottom:1px solid var(--rule)}
+.edition{border-top:1px solid var(--rule);padding:16px 0;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5vw;align-items:center;padding:40px 0 48px}
+.eyebrow{font-size:13px;color:var(--accent);letter-spacing:.01em}
+h1{font:clamp(56px,8vw,120px)/.95 var(--serif);letter-spacing:-.035em;margin:22px 0 28px;text-wrap:balance}
+h1 em,h2 em{color:var(--accent)}
+.dek{font-size:clamp(18px,1.9vw,23px);font-weight:300;line-height:1.5;color:var(--soft);max-width:36em}
+.cta{display:inline-flex;gap:28px;margin-top:34px;font-size:15px;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--rule)}
+.hero figure img{aspect-ratio:1.16;object-fit:cover}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.contents{position:sticky;top:0;z-index:5;display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;border-block:1px solid var(--rule);padding:14px 0;background:rgba(18,20,18,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:14px;color:var(--muted)}
+.contents a{white-space:nowrap;text-decoration:none;padding:6px 0;flex:none}.contents a:hover,.contents a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.opening{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6vw;padding:56px 0}
+.opening .lead-q{font:clamp(32px,3.6vw,52px)/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance}.opening .lead-q em{color:var(--accent)}
+.copy{font-size:17px;line-height:1.8;font-weight:300;color:var(--soft)}.copy p+p{margin-top:18px}
+.chapter{padding:56px 0;border-top:1px solid var(--rule)}
+h2{font:clamp(40px,5vw,72px)/1.04 var(--serif);letter-spacing:-.025em;margin:12px 0 20px;text-wrap:balance}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw;align-items:start}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1px solid var(--ink)}
+.pillars div{padding:26px 28px 8px 0}.pillars div+div{padding-left:28px;border-left:1px solid var(--rule)}
+h3{font:30px/1.1 var(--serif);margin-bottom:12px}
+.pillars p,.proto p{font-size:16px;line-height:1.7;color:var(--soft);font-weight:300}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:28px;font:clamp(26px,3vw,40px)/1.2 var(--serif)}
+.flow i{font-style:normal;color:var(--accent);font-family:'DM Sans';font-size:18px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
+.duo img{aspect-ratio:1.5;object-fit:cover}
+.quote{font:clamp(28px,3vw,42px)/1.15 var(--serif);border-left:1px solid var(--accent);padding-left:28px;margin-top:28px}
+/* night spread */
+.night{background:var(--night);color:var(--nink);padding:64px 0}
+.night h2 em{color:var(--glow)}.night .eyebrow{color:var(--glow)}.night .copy{color:var(--nsoft)}
+.ticker{overflow:hidden;border-block:1px solid var(--nrule);margin:32px 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content;animation:run 60s linear infinite}.ticker:hover .track,.ticker:focus-within .track{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.sig{flex:none;display:flex;gap:12px;align-items:baseline;padding:16px 26px;border:0;border-right:1px solid var(--nrule);background:none;color:var(--nsoft);font:14px 'DM Sans';cursor:pointer;min-height:44px;white-space:nowrap}
+.sig b{color:var(--glow);font-weight:500}.sig[aria-pressed=true]{color:var(--nink);background:#1c201b}
+.stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--nink)}
+.stage div{padding:22px 24px 10px 0;transition:opacity .5s}.stage div+div{padding-left:24px;border-left:1px solid var(--nrule)}
+.stage small{display:block;font-size:13px;color:var(--glow);margin-bottom:10px}
+.stage p{font-size:16px;line-height:1.6;color:var(--nsoft)}.stage .beat{font:26px/1.2 var(--serif);color:var(--nink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--glow);margin-right:8px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.note{font-size:13px;color:#878b81;margin-top:18px}
+.engine{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:40px;position:relative}
+.engine:before{content:"";position:absolute;left:0;right:0;top:7px;border-top:1px solid var(--nrule)}
+.engine div{position:relative;padding:28px 22px 0 0}
+.engine div:before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--night);border:1px solid var(--glow)}
+.engine div:nth-child(n+4):before{background:var(--glow)}
+.engine h3{font-size:28px}.engine p{font-size:15px;line-height:1.65;color:var(--nsoft)}
+.engine .tag{font-size:13px;color:var(--glow);margin-bottom:8px}
+/* prototypes */
+.proto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.proto article{background:var(--paper);padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.proto .big{font:clamp(44px,5vw,64px)/1 var(--serif);color:var(--accent)}
+.proto .who{font-size:13px;color:var(--muted);margin-top:auto;padding-top:10px;border-top:1px solid var(--rule)}
+.road{margin-top:48px;border-top:1px solid var(--ink)}
+.road li{display:grid;grid-template-columns:12em minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.road ol{list-style:none;margin:0;padding:0}.road time{font-size:15px;color:var(--muted);white-space:nowrap}
+.road strong{font:28px/1.1 var(--serif);font-weight:400}.road span{color:var(--soft);font-weight:300}
+.shelf{margin-top:36px;display:grid;gap:40px}
+.shelf h3{font:13px 'DM Sans',sans-serif;color:var(--accent);margin:0 0 4px;letter-spacing:.01em}
+.shelf ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.shelf li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
+.shelf cite{font:clamp(22px,2.2vw,28px)/1.15 var(--serif);font-style:normal;color:var(--ink)}
+.shelf .by{color:var(--soft);font-weight:300;font-size:15px}
+.shelf a{font-size:14px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:10px 0;border-bottom:1px solid var(--rule)}.shelf a:hover{color:var(--ink)}
+@media(max-width:700px){.shelf li{grid-template-columns:minmax(0,1fr)}.shelf a{justify-self:start;padding:6px 0}}
+.close{padding:64px 0 56px;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw;align-items:end}
+.close h2{font-size:clamp(56px,8vw,112px);margin:0}
+.mail{font-size:17px}.mail a{font:clamp(22px,6.4vw,32px) var(--serif);overflow-wrap:anywhere;text-decoration:none;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-size:13px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.hero,.opening,.split,.close{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stage div:nth-child(3){border-left:0;padding-left:0}
+ .engine{grid-template-columns:minmax(0,1fr)}.engine:before{left:7px;right:auto;top:0;bottom:0;border-top:0;border-left:1px solid var(--nrule)}.engine div{padding:0 0 30px 40px}
+ .pillars,.proto{grid-template-columns:minmax(0,1fr)}.pillars div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+ .road li{grid-template-columns:minmax(0,1fr)}.contents{position:static}}
+@media(max-width:600px){.masthead nav{margin-left:0}.stage{grid-template-columns:minmax(0,1fr)}.stage div+div{border-left:0;padding-left:0;border-top:1px solid var(--nrule)}.duo{grid-template-columns:minmax(0,1fr)}.name{font-size:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none;flex-wrap:wrap;width:auto}.dot{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+/* painwaves */
+.pw{scroll-margin-top:80px;margin-top:72px;padding-top:56px;border-top:1px solid var(--nrule)}
+.pw-fig{position:relative;height:clamp(180px,22vw,280px);margin-top:32px;border-block:1px solid var(--nrule)}
+.pw-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.pw-ctl{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:18px}
+.pw-ctl label{display:flex;gap:14px;align-items:center;flex:1 1 320px;font-size:14px;color:var(--nsoft)}
+.pw-ctl input{flex:1;accent-color:var(--glow);height:28px}
+.pw-ctl output{color:var(--nink);min-width:7em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pw-btn{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--glow);background:none;color:var(--nink);cursor:pointer;font:15px 'DM Sans',sans-serif}
+.pw-btn[aria-pressed=true]{background:var(--glow);color:var(--night)}
+.pw-close{font:clamp(24px,2.4vw,32px)/1.25 var(--serif);color:var(--nink);max-width:34em;margin-top:40px}
+.pw-close em{color:var(--glow)}
+.pw-view{margin-top:64px;padding-top:48px;border-top:1px solid var(--nrule);scroll-margin-top:80px}
+.pw-frame{margin-top:28px;border:1px solid var(--nrule);background:#050605}
+.pw-frame iframe{display:block;width:100%;height:900px;border:0;background:#0b0d0b}
+.pw-frame iframe.pw-faces-if{height:clamp(480px,62vw,720px);background:#0c070b}
+.only-phone{display:none}@media(max-width:552px){.only-phone{display:inline}}
+
+/* revision layer */
+.rv-bar{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:30;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px)}
+.rv-btn{font:500 15px 'DM Sans',sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.rv-btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv-hint{font-size:14px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;display:none}
+body.rv-on .rv-hint{display:block}
+.rv-bar[hidden]{display:none!important}
+body.rv-on [data-rv]{cursor:copy}
+body.rv-on .rv-hover{outline:2px dashed var(--accent);outline-offset:6px}
+.night .rv-hover{outline-color:var(--glow)}
+.rv-sel{position:absolute;z-index:31;display:none;font:500 14px 'DM Sans',sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+@media print{.rv-bar,.rv-sel{display:none}}
+.why-pillars{grid-template-columns:minmax(0,1fr)}.why-pillars figure{margin:26px auto 0;max-width:340px;width:100%}.why-pillars img{height:auto}
+@media(min-width:901px){.why-pillars{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:5vw;align-items:start}.why-pillars figure{max-width:456px}.why-pillars>div{display:contents}.why-pillars h2{grid-column:2;grid-row:1;margin-top:34px!important}.why-pillars figure{grid-column:1;grid-row:1 / span 2;margin-top:42px}.why-pillars .wp-body{grid-column:2;grid-row:2;padding:0 0 8px}}
+@media(min-width:901px){.why-split{row-gap:0}.why-split>div:first-child{display:contents}.why-split h2{grid-column:1;grid-row:1}.why-split figure{grid-column:2;grid-row:1 / span 2;justify-self:end;width:100%;margin-top:0!important}.why-split>.copy{grid-column:1;grid-row:2;margin-top:16px!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <a class="name" href="#top" id="top">Daniel Roversi<span>.</span></a>
+    <p class="descriptor">Production. Technology. Ideas into experiences.</p>
+    <nav aria-label="Primary"><a href="#why">Why OpenAI</a><a href="#living">The idea</a><a href="#built">About me</a><a href="#contact">Let’s talk</a></nav>
+  </header>
+  <div class="edition"><span>A letter to OpenAI · November 2026</span><span>New York</span></div>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Why OpenAI</p>
+      <h1>One world, <em>every voice.</em></h1>
+      <p class="dek">Much of my work centers on turning live data into stories people can feel and understand. OpenAI is working on something far larger than any campaign: AI that is changing how humanity learns, works and decides. I want to help the world understand that work, by building a world engine that carries one clear idea across every channel, in every voice, for every market it needs to reach.</p>
+      <a class="cta" href="#living">See the engine working <span aria-hidden="true">→</span></a>
+    </div>
+    <figure><img src="images/book-shadows.jpg" alt="An open blank book with the shadows of two fingers falling across its pages" fetchpriority="high"><figcaption>New knowledge begins with new connections. From <i>The Age of Incongruence</i>, my essay on the changing role of the producer.</figcaption></figure>
+  </section>
+</div>
+
+<nav class="contents" aria-label="Contents"><div class="shell" style="display:flex;gap:28px">
+  <a href="#ambition">The ambition</a><a href="#why">Why OpenAI</a><a href="#living">The idea</a><a href="#engine">The engine</a><a href="#painwaves">Painwaves</a><a href="#pw-viewer">The viewer</a><a href="#pw-faces">Faces</a><a href="#built">About me</a><a href="#reading">Reading</a><a href="#how">How I work</a><a href="#why-you">Why you</a>
+</div></nav>
+
+<main class="shell">
+  <section class="opening reveal" id="ambition">
+    <div><p class="lead-q">A new kind of intelligence is arriving. For most people, the first encounter will be <em>a few plain words.</em></p><figure style="margin-top:32px"><img src="images/07-00.webp" alt="A solitary figure standing beneath a vast structure" loading="lazy" style="aspect-ratio:1.25;object-fit:cover"></figure></div>
+    <div class="copy">
+      <p>Over the past several years, I’ve produced stories and experiences shaped by data, technology, and human ambition.</p>
+      <p>For <a href="https://danielroversi.com/#project-2" target="_blank" rel="noopener">Dreamcaster</a>, we translated live basketball data into language and multisensory cues that enabled Cameron Black, a blind fan, to commentate on an NBA playoff game live on MSG Networks. A companion documentary tells the story of Cameron’s journey toward that broadcast and the dream that drove him.</p>
+      <p>For <a href="https://danielroversi.com/#project-1" target="_blank" rel="noopener">Lap of Legends</a>, we produced a one-hour television special with Williams Racing, matching rookie driver Logan Sargeant against the team’s legends on a real track: the first real vs. virtual Formula 1 race. To make it happen, we developed an AR helmet and racing simulation that brought back the legends of the Williams team.</p>
+      <p>My work also reaches beyond film and broadcast: using global environmental and local soil data to give trees a voice; developing ways to extract health data from dried urine collected from Poise pads, with the goal of expanding healthcare access for women in rural America; and creating AAC vocabulary to help nonverbal children with autism communicate their toileting needs.</p>
+      <p>Data can take many forms, and so can the narratives we build from it.</p>
+      <p>These were all campaigns. The next step is larger than any one of them: a world engine that keeps reading the world and keeps telling one story, in every voice and every market, long after launch. That is the work I want to do next, and the place I want to do it is OpenAI.</p>
+    </div>
+  </section>
+
+  <section class="chapter reveal" id="why">
+    <p class="eyebrow">Why OpenAI</p>
+    <div class="split why-split">
+      <div><h2>The story and <em>the machine.</em></h2><figure style="margin-top:24px;max-width:420px"><img src="images/maze.jpg" alt="A portrait with a maze in place of the upper face" loading="lazy" style="aspect-ratio:.8;object-fit:cover"></figure></div>
+      <div class="copy" style="margin-top:12px">
+        <p>The shift of the late 1990s and early 2000s went beyond cheaper cameras and faster postproduction. Digital tools, compression, and broadband weakened the old bottlenecks of making and distributing media. Audiences spread across websites, forums, early social platforms, and niche channels. Media fragmented, and creators gained new ways to publish directly and find audiences beyond traditional outlets. Programmatic advertising added another layer: software and audience data began automating how advertising was bought, placed, and measured across that growing field of media. Value was shifting from control of a few channels toward the ability to create for, reach, and learn from many different audiences.</p>
+        <p>The shift now underway reaches into creation itself. Generative AI, cloud infrastructure, and increasingly powerful consumer computing make intelligence and compute part of the creative medium. Instead of treating media only as a finished offering distributed through platforms, we can build systems that interpret information, respond to context, and generate or adapt creative output in the moment. The creative work increasingly includes shaping the knowledge, behaviors, and rules that guide what those systems produce—and how people experience it.</p>
+        <p>And this shift reaches well beyond media. I believe we are witnessing the birth of AGI, and that OpenAI is at the forefront of responsible frontier research. It is changing how humanity learns, how knowledge is made and shared, and the operating system civilization runs on. A change that large has to be explained to everyone it touches, in words they trust.</p>
+      </div>
+    </div>
+    <div class="pillars why-pillars">
+      <figure><img src="images/mesh-portrait.jpg" alt="A face formed from a delicate geometric mesh" loading="lazy"></figure>
+      <div><h2 style="margin-top:8px">One world, many voices, <em>plain as the bar.</em></h2><div class="wp-body"><p style="max-width:68ch">As head of campaign operations, my aim would be to build a world engine: a system able to generate content across channels, in as many voices as we need, for as many markets as we need to touch.</p><p style="max-width:68ch;margin-top:16px">A world engine built around OpenAI’s history, principles, characters and live signals. People set the rules: what OpenAI believes, what ChatGPT can and cannot do, which claims are true, how the voice sounds. Those rules become the operating system every piece of content runs on. A line written for a developer in Berlin and a line written for a teacher in São Paulo should be different in voice and identical in truth.</p><p style="max-width:68ch;margin-top:16px">Generative work is easy to make and hard to make well. The challenge is not producing more variations; it is making choices with intention, continuity and honesty, at a scale no team could reach by hand. For a technology this consequential, the standard should be plainness: say what is true, in words anyone can understand, and let the work feel like the future without announcing it. Campaigns can be plain, yet future-forward.</p><p style="max-width:68ch;margin-top:16px">With the right team, compute and leadership partners, this is buildable now. The tools and the culture should evolve together: each new system expands what the team can say and where, and the team reshapes what the system can become.</p><p style="max-width:68ch;margin-top:16px">I’m currently developing my own world engine studio: a platform that links live world events to persona-characters, with the aim of creating close-to-real-time, short-form episodic stories. It is a small working model of the same engine.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<section class="night" id="living" aria-labelledby="living-h">
+  <div class="shell">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>The idea</p>
+    <div class="split">
+      <h2 id="living-h">Campaigns that read the world <em>as it happens.</em></h2>
+      <div class="copy">
+        <p>A world engine listens to live signals in each market and reads them against the world it has been given: the mission, the product, the principles and everything said before. It finds the moment that matters, hands it to a voice that audience trusts, and writes the line for the channel where they will meet it, inside rules the creative lead sets and with a person approving what ships.</p>
+        <p>Choose a market below to follow it from signal to line.</p>
+      </div>
+    </div>
+    <div class="ticker" aria-label="Sample markets and signals"><div class="track" id="track"></div></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <p class="note">Illustrative only. These signals, voices and lines are my own sketches of how the engine would work. They are not OpenAI campaigns, claims or data.</p>
+
+    <div id="engine" style="scroll-margin-top:80px;margin-top:56px">
+      <p class="eyebrow">The engine I want to build</p>
+      <div class="split" style="align-items:center"><h2>From one idea to every market.</h2><figure style="max-width:560px;width:100%;justify-self:end"><img src="images/08-00.webp" alt="A man's face, split and doubled, mid-shout on an old television screen" loading="lazy" style="aspect-ratio:1154/960;object-fit:cover;object-position:50% 76%"></figure></div>
+      <div class="engine">
+        <div><h3>World</h3><p>Holds what is true and fixed: the mission, the product, the principles, and the claims that can and cannot be made.</p></div>
+        <div><h3>Signals</h3><p>Reads each market live against everything said before: what happened, and why it matters there.</p></div>
+        <div><h3>Voices</h3><p>Builds voices from data and knowledge of real audiences, so each one speaks from a point of view people recognise.</p></div>
+        <div><h3>Channels</h3><p>Writes and adapts the work for every channel and language, so it stays coherent from a poster to a release note.</p></div>
+        <div><h3>Judgment</h3><p>Keeps people in charge: creative leads set the rules, reviewers approve what ships, and results feed back into the world.</p></div>
+      </div>
+    </div>
+
+    <div class="pw" id="painwaves">
+      <p class="eyebrow">An experiment in progress</p>
+      <div class="split">
+        <h2>Painwaves: <em>pain and relief, as sound.</em></h2>
+        <div class="copy">
+          <p>The same engine can listen to the body. Painwaves is an experiment I’m building that translates the changing experience of pain, and the relief that follows, into sound, grounded in measured data rather than metaphor.</p>
+          <p>It begins in silence: each person’s own resting baseline, the alpha rhythm of a quiet, eyes-closed brain. Pain comes from nine EEG experiments in which 678 people rated 29,249 laser stimuli; the brain’s response at the top of the head grows almost in a straight line with the pain people report. Relief comes from drug trials, whose measured curves set how a sound travels from pain back to silence.</p>
+          <p>Move the slider to go from silence to pain and back.</p>
+        </div>
+      </div>
+      <div class="pw-fig"><svg id="pw-svg" role="img" aria-label="A waveform that is a calm ripple in silence and becomes jagged, pulsing and detuned as pain rises"></svg></div>
+      <div class="pw-ctl">
+        <label for="pw-r">Silence<input id="pw-r" type="range" min="0" max="10" step="0.1" value="0">Pain</label>
+        <output id="pw-o" for="pw-r">Silence</output>
+        <button class="pw-btn" id="pw-b" type="button" aria-pressed="false">Listen</button>
+      </div>
+      <div class="stage">
+        <div><small>Silence</small><p class="beat">A consonant chord.</p><p style="margin-top:10px">Each person’s alpha baseline. The voices sit on one harmonic series and breathe together at about 10 Hz.</p></div>
+        <div><small>Pain</small><p class="beat">Dissonance rises.</p><p style="margin-top:10px">Brain response grows about 1.77 µV per point of reported pain. The voices detune, the filter opens and pulses break through.</p></div>
+        <div><small>Profiles</small><p class="beat">Four ways to hurt.</p><p style="margin-top:10px">Fading, Quiet, Sustained and Crescendo, drawn from how each person’s ratings move. They set attack, sustain, decay and resonance.</p></div>
+        <div><small>Relief</small><p class="beat">The way back.</p><p style="margin-top:10px">Relief curves from drug trials, placebo included, decide how quickly dissonance resolves back into silence.</p></div>
+      </div>
+      <p class="note">EEG data: a public set of nine laser-pain experiments (678 people, 29,249 rated stimuli). The trace and sound here are a simplified sketch of the full Painwaves platform, which is in development.</p>
+      <p class="pw-close">For Dreamcaster, data became language a blind fan could feel. Painwaves asks whether data can let us <em>hear what someone else feels.</em></p>
+      <div class="pw-view" id="pw-viewer">
+        <div class="split" style="align-items:end"><h2 style="margin-bottom:0">The viewer: <em>watch it hurt, then heal.</em></h2><div class="copy"><p>Eight particle scenes built from the same data: 678 people placed by pain profile, measured brain waveforms and a clinical relief curve. Pick a scene, a profile, a sound persona and a relief curve, then turn sound on: one noise voice per person.</p></div></div>
+        <div class="pw-frame"><iframe id="pw-if" src="painwaves/viewer.html#embed" title="Painwaves particle viewer" loading="lazy" allow="autoplay"></iframe></div>
+        <p class="note">Drag to turn, scroll or pinch to fly in. <a href="painwaves/viewer.html" target="_blank" rel="noopener">Open the viewer full screen</a>.</p>
+      </div>
+      <div class="pw-view" id="pw-faces">
+        <div class="split" style="align-items:end"><h2 style="margin-bottom:0">Faces: <em>a portrait acts the pain.</em></h2><div class="copy"><p>The newest board gives the data a face. A portrait is restyled from a reference image and lifted into a relief of particles, all in the browser. The same pain profiles and relief curves then move it: the brow lowers, the eyes tighten and the mouth opens as pain rises, while particles leave the figure like embers and die out.</p><p>Select Act the pain, then turn sound on.</p></div></div>
+        <div class="pw-frame"><iframe class="pw-faces-if" src="faces/viewer.html" title="Painwaves Faces: a portrait acting the pain" loading="lazy" allow="autoplay"></iframe></div>
+        <p class="note"><span class="only-phone">Painwaves pain data moves this face through pain and relief, with the sound of the persona and age you choose. </span>Drag to turn, scroll or pinch to fly in. How pain maps to each movement of the face is a design choice, played large; it is not measured from this person.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="shell">
+  <section class="chapter reveal" id="built" style="border-top:0">
+    <p class="eyebrow">About me</p>
+    <div class="split">
+      <h2>About <em>me.</em></h2>
+      <div class="copy"><p style="font:clamp(24px,2.3vw,32px)/1.25 var(--serif);color:var(--ink)">I’m a VP Executive Producer at Omnicom Production, building content systems that turn live data into stories for brands. I want to build the world engine behind OpenAI’s campaigns.</p><p>I began my formal education at the Jesuit university in Caracas, Venezuela, studying Philosophy. Since then I have kept one question: as information becomes abundant, how do people understand it and turn it into new knowledge? Lévy, Toffler, Kurzweil, Jenkins, McLuhan and Dawkins shaped how I think about it, and a career in advertising let me study up close how media affects people.</p><p>In the next two to three months, I aim to have the first episode developed using my story development platform.</p></div>
+    </div>
+    <div class="proto" style="grid-template-columns:minmax(0,1fr);max-width:760px">
+      <article style="background:none;padding:0"><p class="big">Emmy</p><h3>Dreamcaster</h3><p>Live game data, historical basketball data, machine learning and a multisensory interface let Cameron Black, a blind fan, commentate an NBA playoff game live on television. In 2025 it became the most awarded campaign in the world and won an Emmy for Digital Innovation.</p></article>
+    </div>
+    <div class="pillars" style="margin-top:32px">
+      <div><h3>Top 10 worldwide</h3><p>Ranked among the world’s top 10 Executive Producers by The One Show’s Global Creative Rankings in 2024 and 2025, including #3 in 2024.</p></div>
+      <div><h3>Four years at Cannes</h3><p>Work I produced was shortlisted for Innovation at Cannes Lions four years in a row.</p></div>
+      <div><h3>Curious first</h3><p>My goal is to find new raw material and ways of telling stories every day.</p></div>
+    </div>
+  </section>
+
+  <section class="chapter reveal" id="reading">
+    <p class="eyebrow">Reading</p>
+    <div class="split">
+      <h2>What I’m <em>reading.</em></h2>
+      <div class="copy"><p>The books I’ve been reading lately, newest first. Most are about the same question: how intelligence, power and culture are changing, and what that asks of the people who tell the story.</p></div>
+    </div>
+    <div class="shelf">
+      <div><h3>Currently reading</h3><ol>
+        <li><cite>The AGI Chronicles</cite><span class="by">Kevin Roose</span><a href="https://www.simonandschuster.co.uk/books/The-AGI-Chronicles/Kevin-Roose/9781398555310" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+      </ol></div>
+      <div><h3>Just read</h3><ol>
+        <li><cite>Nation Building, State Building, and Economic Development</cite><span class="by">S. C. M. Paine, editor</span><a href="https://www.routledge.com/Nation-Building-State-Building-and-Economic-Development-Case-Studies-and-Comparisons/Paine/p/book/9780765622457" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+      </ol></div>
+      <div><h3>Recently read</h3><ol>
+        <li><cite>The Singularity Is Nearer</cite><span class="by">Ray Kurzweil</span><a href="https://www.penguinrandomhouse.com/books/535433/" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+        <li><cite>Life 3.0</cite><span class="by">Max Tegmark</span><a href="https://www.penguin.co.uk/books/288272/life-30-by-tegmark-max/9780141981802" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+        <li><cite>Genesis: Artificial Intelligence, Hope, and the Human Spirit</cite><span class="by">Henry A. Kissinger, Eric Schmidt and Craig Mundie</span><a href="https://www.hachettebookgroup.com/titles/henry-a-kissinger/genesis/9780316581295/" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+        <li><cite>The Coming Wave</cite><span class="by">Mustafa Suleyman with Michael Bhaskar</span><a href="https://mitpressbookstore.mit.edu/book/9780593593974" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+        <li><cite>The Infinity Machine</cite><span class="by">Sebastian Mallaby</span><a href="https://bookshop.org/p/books/the-infinity-machine-demis-hassabis-deepmind-and-the-quest-for-superintelligence-sebastian-mallaby/f5b1eb193dde1e52" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+        <li><cite>Technofeudalism: What Killed Capitalism</cite><span class="by">Yanis Varoufakis</span><a href="https://bookshop.org/p/books/technofeudalism-what-killed-capitalism-yanis-varoufakis/19887130" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+        <li><cite>Don’t Be Evil</cite><span class="by">Rana Foroohar</span><a href="https://www.penguinrandomhouse.com/books/602099/dont-be-evil-by-rana-foroohar/" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+        <li><cite>The Platform Society</cite><span class="by">José van Dijck, Thomas Poell and Martijn de Waal</span><a href="https://www.hive.co.uk/Product/Jose-Distinguished-University-Professor-Distinguished-Uni-van-Dijck/The-Platform-Society--Public-Values-in-a-Connective-World/22222633" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+        <li><cite>Popular Culture and the Civic Imagination</cite><span class="by">Henry Jenkins, Gabriel Peters-Lazaro and Sangita Shresthova, editors</span><a href="https://nyupress.org/9781479869503/popular-culture-and-the-civic-imagination/" target="_blank" rel="noopener">Buy <span aria-hidden="true">→</span></a></li>
+      </ol></div>
+    </div>
+  </section>
+
+  <section class="chapter reveal" id="how">
+    <p class="eyebrow">How I work</p>
+    <div class="split">
+      <h2>The new emerges from the <em>incompatible.</em></h2>
+      <div class="copy">
+        <p>I believe creativity is the systematic pursuit of incongruence. The producer’s job is to orchestrate those collisions.</p>
+        <p>We no longer follow flow; we generate it, stitching goals and technologies into new processes in service of a single vision. That is how I would work at OpenAI: in service of the mission, building the system it needs.</p>
+      </div>
+    </div>
+    <p class="quote">We orchestrate emergence.</p>
+    <div class="duo" style="grid-template-columns:minmax(0,1fr)">
+      <figure><img src="images/02-00.webp" alt="Two figures looking toward an immense spiralling form in the sky" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="chapter reveal" id="why-you">
+    <p class="eyebrow">Why OpenAI</p>
+    <div class="split">
+      <div class="copy">
+        <p>OpenAI’s first major brand campaign for ChatGPT made a clear choice: no spectacle, only everyday moments. Someone learning a recipe, training for a first pull-up, planning a road trip. The films are simple and human, and they treat the audience as intelligent. That is rare in technology advertising, and it is the standard I want to work to.</p>
+        <p>I’ve been exploring the same territory from the production side. With Tree Correspondents, we gave individual trees their own voices, each grounded in that tree’s data and surroundings. For Dreamcaster, we turned live NBA data into language and touch so Cameron Black, a blind fan, could call a playoff game on live television. In both cases the challenge was the one a world engine has to solve: many voices, one truth, delivered at the moment it matters.</p>
+        <p>I’ve spent much of my career inside advertising agencies, producing ambitious, technology-driven projects. I’m ready to bring that experience to a larger purpose. OpenAI’s work reaches past business transformation to how people learn and how societies decide. Campaign operations at that scale needs an engine, and a team that holds it to the truth. I would like to help build both.</p>
+      </div>
+      <div><p class="quote" style="margin-top:0">Different in voice, <em style="color:var(--accent)">identical in truth.</em></p></div>
+    </div>
+  </section>
+
+  <section class="close reveal" id="contact">
+    <h2>Now let us <em>make.</em></h2>
+    <div class="copy">
+      <p>Thank you for taking the time.</p>
+      <p class="mail" style="margin-top:28px"><a href="mailto:Daniel.roversi@dnaideas.org">Daniel.roversi@dnaideas.org</a></p>
+      <p style="margin-top:14px;font-size:15px"><a href="https://danielroversi.com/">My work</a> · <a href="https://danielroversi.com/reading/">Reading: The Age of Incongruence</a></p>
+    </div>
+  </section>
+
+  <footer><span>Daniel Roversi ©</span><span>A personal letter. Not affiliated with OpenAI.</span></footer>
+</main>
+
+<script>
+{
+/* Always open at the top, also on reload and from a link that names a section. */
+try{history.scrollRestoration='manual'}catch(e){}
+{
+  /* Hold the page at the top until the reader first touches it: whatever moves it during loading (a frame taking focus, a restored position) is undone. */
+  let held=true;const root=document.documentElement;
+  const toTop=()=>{if(!held)return;const b=root.style.scrollBehavior;root.style.scrollBehavior='auto';scrollTo(0,0);root.scrollTop=0;document.body.scrollTop=0;root.style.scrollBehavior=b};
+  const release=()=>{held=false;removeEventListener('scroll',toTop,true)};
+  toTop();addEventListener('load',toTop);addEventListener('pageshow',toTop);addEventListener('scroll',toTop,true);
+  [100,400,1000,2000,3500,5000].forEach(t=>setTimeout(toTop,t));
+  ['wheel','touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,release,{capture:true,passive:true,once:true}));
+  setTimeout(release,6000);
+}
+const S=[
+ {d:'United States',s:'Developers · a new model ships',c:'This audience wants to know what changed for them today, with no adjectives.',p:'The engineer: precise and dry, shows the work. Release notes, social and a 15-second film.',b:'“Here is what it can do today that it couldn’t yesterday.”'},
+ {d:'Brazil',s:'Teachers · the school year begins in February',c:'Teachers are planning lessons and asking one thing: will this help my students think, or think for them?',p:'The teacher: warm and practical, speaks from the classroom. Radio and out-of-home.',b:'“Para quem ensina a pensar.” For those who teach thinking.'},
+ {d:'Japan',s:'Small businesses · the fiscal year closes in March',c:'Owners closing their books want a careful second pair of eyes, and distrust anything that boasts.',p:'The shopkeeper: modest, exact, unhurried. Station posters and print.',b:'「考える人の、となりに。」 Beside the people who think.'},
+ {d:'Germany',s:'Engineers · a safety evaluation is published',c:'This audience reads the method before the headline. Evidence is the message.',p:'The reviewer: sober, evidence first. Trade press and long-form.',b:'“Erst prüfen. Dann vertrauen.” Test first. Then trust.'},
+ {d:'Mexico',s:'Students · exam season',c:'Students under pressure want to understand the material, and their parents want to know they did the work.',p:'The older sibling: direct and encouraging. Short video and messaging.',b:'“No te da la respuesta. Te ayuda a encontrarla.” It doesn’t hand you the answer. It helps you find it.'},
+ {d:'India',s:'Founders · a startup week in Bengaluru',c:'Small teams with large problems want to hear from people who build, in the plain language of the work.',p:'The builder: fast, generous, specific. Events, podcasts and social.',b:'“Big problem. Small team. Start here.”'}
+];
+const track=document.getElementById('track'),stage=document.getElementById('stage');
+const btn=(x,i)=>`<button class="sig" type="button" data-i="${i}" aria-pressed="false"><b>${x.d}</b>${x.s}</button>`;
+track.innerHTML=S.map(btn).join('')+S.map(btn).join('').replaceAll('<button','<button tabindex="-1" aria-hidden="true"');
+let cur=0,timer=null;
+function show(i){
+  cur=i;const x=S[i];
+  stage.innerHTML=[['Signal',x.s],['Meaning',x.c],['Voice',x.p],['Line',x.b]].map((r,k)=>`<div style="opacity:0;transition-delay:${k*180}ms"><small>${r[0]}</small><p class="${k==3?'beat':''}">${r[1]}</p></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>stage.querySelectorAll('div').forEach(d=>d.style.opacity=1)));
+  track.querySelectorAll('.sig').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+}
+const auto=()=>{clearInterval(timer);timer=setInterval(()=>show((cur+1)%S.length),7000)};
+track.addEventListener('click',e=>{const b=e.target.closest('.sig');if(b){show(+b.dataset.i);auto()}});
+show(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)auto();
+
+
+
+/* painwaves */
+addEventListener("message",e=>{const f=document.getElementById("pw-if");if(f&&e.source===f.contentWindow&&e.data&&e.data.pwH>200)f.style.height=Math.min(e.data.pwH,2400)+"px"});
+const pwS=document.getElementById('pw-svg'),pwR=document.getElementById('pw-r'),pwO=document.getElementById('pw-o'),pwB=document.getElementById('pw-b');
+const pwStill=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pwP=0,pwT=0,pwA=null,pwVis=false;
+const pwMix=p=>{const a=[184,199,176],b=[224,122,79];return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*p)).join(',')+')'};
+function pwDraw(){const W=pwS.clientWidth,H=pwS.clientHeight;if(!W||!H)return;const p=pwP/10,n=Math.max(90,Math.round(W/3)),col=pwMix(p);
+  pwS.innerHTML=[0,1,2].map(L=>{let d='';for(let i=0;i<=n;i++){const u=i/n,t=u*14+pwT*(1+p*1.5)+L*.8;let y=Math.sin(t*2.4+L)*(.2-.12*p);
+    for(let k=1;k<=5;k++)y+=Math.sin(t*k*(1+p*.07*k*(k%2?1:-1))+L*k)*p*.16/k;
+    const ph=((t/5)%1+1)%1;y+=p*.4*Math.exp(-((ph-.2)**2)*700)*(L?.6:1);
+    d+=(i?'L':'M')+(u*W).toFixed(1)+' '+(H/2-y*H*.46).toFixed(1)}
+    return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(L?1:1.6)+'" opacity="'+(L?.35:.95)+'"/>'}).join('')}
+new ResizeObserver(pwDraw).observe(pwS);
+new IntersectionObserver(es=>{pwVis=es[0].isIntersecting}).observe(pwS);
+function pwLoop(){if(pwVis){pwT+=.012;pwDraw()}requestAnimationFrame(pwLoop)}
+if(!pwStill)requestAnimationFrame(pwLoop);
+function pwTune(){if(!pwA)return;const p=pwP/10,t=pwA.ctx.currentTime;
+  pwA.o.forEach((o,k)=>o.detune.setTargetAtTime(p*(k+1)*16*(k%2?1:-1)+p*Math.sin(k*2.3)*45,t,.15));
+  pwA.d.gain.setTargetAtTime(.45*(1-p)+.05,t,.2);pwA.l.frequency.setTargetAtTime(10-p*8.8,t,.3);pwA.f.frequency.setTargetAtTime(500+p*3600,t,.2)}
+pwR.addEventListener('input',()=>{pwP=+pwR.value;pwO.textContent=pwP<.05?'Silence':'Pain '+pwP.toFixed(1)+' / 10';pwTune();if(pwStill)pwDraw()});
+pwB.addEventListener('click',async()=>{try{
+  if(pwA){const c=pwA.ctx;pwA.m.gain.setTargetAtTime(0,c.currentTime,.08);pwA=null;setTimeout(()=>c.close(),500);pwB.setAttribute('aria-pressed','false');pwB.textContent='Listen';return}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC();await ctx.resume();
+  const m=ctx.createGain();m.gain.value=0;const f=ctx.createBiquadFilter();f.type='lowpass';f.Q.value=5;f.connect(m);m.connect(ctx.destination);
+  const tr=ctx.createGain();tr.gain.value=1;tr.connect(f);const l=ctx.createOscillator();l.frequency.value=10;const d=ctx.createGain();l.connect(d);d.connect(tr.gain);l.start();
+  const o=[1,2,3,4,5,6].map(h=>{const x=ctx.createOscillator();x.type=h<4?'sine':'triangle';x.frequency.value=110*h;const g=ctx.createGain();g.gain.value=.2/h;x.connect(g);g.connect(tr);x.start();return x});
+  pwA={ctx,m,f,d,l,o};pwTune();m.gain.setTargetAtTime(.22,ctx.currentTime,.3);pwB.setAttribute('aria-pressed','true');pwB.textContent='Stop sound'}catch(e){pwB.textContent='Sound unavailable'}});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('.contents a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+links.forEach(a=>{const t=document.querySelector(a.hash);if(t)spy.observe(t)});
+
+}
+</script>
+</body>
+</html>
